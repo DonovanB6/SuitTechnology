@@ -4,7 +4,7 @@
 <img src="../static/titleImage.jpeg" alt= "titleImage" style="width:100%">
 <head>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
 <style>
       body {
@@ -114,14 +114,15 @@
         <script>
                 function getBotResponse() {
                   var rawText = $("#textInput").val();
-                  var userHtml = '<p class="userText"><span>' + rawText + "</span></p>";
+                  // .text() escapes the message, so it is shown as text and never run as HTML.
+                  var userHtml = $('<p class="userText"></p>').append($("<span></span>").text(rawText));
                   $("#textInput").val("");
                   $("#chatbox").append(userHtml);
                   document
                     .getElementById("userInput")
                     .scrollIntoView({ block: "start", behavior: "smooth" });
                   $.get("/get", { msg: rawText }).done(function(data) {
-                    var botHtml = '<p class="botText"><span>' + data + "</span></p>";
+                    var botHtml = $('<p class="botText"></p>').append($("<span></span>").text(data));
                     $("#chatbox").append(botHtml);
                     document
                       .getElementById("userInput")
