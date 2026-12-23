@@ -13,6 +13,8 @@ from chatterbot.trainers import ListTrainer
 # import numpy as np
 # from tensorflow.keras.models import load_model
 import json
+import os
+import secrets
 # import random
 
 # importing training data
@@ -120,7 +122,7 @@ def about_us():
     return render_template('about.html')
 
 
-app.secret_key = 'some_secret_key'
+app.secret_key = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
 
 if __name__ == "__main__":
-    app.run(host='0.0.0.0', port=8001, debug=True)
+    app.run(host=os.environ.get('HOST', '127.0.0.1'), port=8001, debug=os.environ.get('FLASK_DEBUG') == '1')
